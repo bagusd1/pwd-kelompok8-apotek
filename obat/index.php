@@ -1,5 +1,5 @@
 <?php
-SESSION_START();
+session_start();
 require_once "koneksi.php";
 ?>
 
