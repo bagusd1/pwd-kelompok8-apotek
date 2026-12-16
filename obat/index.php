@@ -1,17 +1,7 @@
 <?php
-require_once "koneksi.php";
-
 $status = isset($_GET["status"]) ? $_GET["status"] : "";
 $cari   = isset($_GET["cari"]) ? trim($_GET["cari"]) : "";
 
-if ($cari !== "") {
-    $cari_aman = mysqli_real_escape_string($koneksi, $cari);
-    $query = "SELECT * FROM obat WHERE nama_obat LIKE '%$cari_aman%' ORDER BY id_obat DESC";
-} else {
-    $query = "SELECT * FROM obat ORDER BY id_obat DESC";
-}
-
-$hasil = mysqli_query($koneksi, $query);
 $no = 1;
 ?>
 <!DOCTYPE html>
@@ -45,7 +35,7 @@ $no = 1;
         <p class="gagal">Data obat gagal dihapus karena sudah dipakai di transaksi.</p>
     <?php } ?>
 
-    <a href="tambah.php">+ Tambah Obat</a>
+    <a href="tambah_obat.php">+ Tambah Obat</a>
 
     <form action="index.php" method="get" style="margin-top: 12px;">
         <input type="text" name="cari" value="<?php echo htmlspecialchars($cari); ?>" placeholder="Cari nama obat">
@@ -62,19 +52,17 @@ $no = 1;
             <th>Stok</th>
             <th>Aksi</th>
         </tr>
-        <?php while ($row = mysqli_fetch_assoc($hasil)) { ?>
         <tr>
             <td><?php echo $no++; ?></td>
-            <td><?php echo htmlspecialchars($row["nama_obat"]); ?></td>
-            <td><?php echo htmlspecialchars($row["satuan"]); ?></td>
-            <td><?php echo $row["harga"]; ?></td>
-            <td><?php echo $row["stok"]; ?></td>
+            <td>Contoh Obat</td>
+            <td>Strip</td>
+            <td>Rp 10.000</td>
+            <td>20</td>
             <td>
-                <a href="edit.php?id=<?php echo $row["id_obat"]; ?>">Edit</a> |
-                <a href="hapus.php?id=<?php echo $row["id_obat"]; ?>" onclick="return confirm('Yakin ingin menghapus data obat ini?')">Hapus</a>
+                <a href="edit_obat.php?id=1">Edit</a> |
+                <a href="hapus_obat.php?id=1" onclick="return confirm('Yakin ingin menghapus data obat ini?')">Hapus</a>
             </td>
         </tr>
-        <?php } ?>
     </table>
 </body>
 </html>
