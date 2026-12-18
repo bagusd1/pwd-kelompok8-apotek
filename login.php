@@ -32,20 +32,21 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
                 <div class="alert alert-danger">Silakan login terlebih dahulu.</div>
             <?php } ?>
 
-            <form action="proses_login.php" method="POST">
+            <form action="proses_login.php" method="POST" onsubmit="return validasiLogin()">
                 <div class="form-group">
                     <label for="username">Username</label>
-                    <input type="text" id="username" name="username" maxlength="50" required autofocus>
+                    <input type="text" id="username" name="username" maxlength="50" autofocus>
                 </div>
 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" maxlength="100" required>
+                    <input type="password" id="password" name="password" maxlength="100">
                 </div>
 
                 <button type="submit" name="login" class="btn btn-primary">Login</button>
             </form>
         </div>
     </div>
+    <script src="assets/js/validasi.js"></script>
 </body>
 </html>
