@@ -1,0 +1,107 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f8f6;
+    color: #1f2937;
+    line-height: 1.5;
+}
+
+.navbar {
+    background-color: #0f766e;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nav-brand{
+    font-size: 18px;
+    font-weight: bold;
+} 
+
+.nav-links a{
+    color: #ffffff;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.btn-logout {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.container {
+
+}
+
+.login-container{
+
+}
+
+.card {
+
+}
+
+.stats-grid {
+
+}
+
+.footer{
+
+}
+
+.form-group{
+
+}
+
+.form-group label{
+
+}
+
+.form-group input, .form-group select {
+
+}
+
+.btn{
+
+}
+
+.btn-primary{}
+
+.btn-primary:hover{}
+
+.btn-danger{}
+
+.btn-danger:hover{}
+.alert{}
+.alert-success{}
+.alert-danger{}
+
+table{}
+th,td {}
+th {}
+tr:nth-child(even){}
