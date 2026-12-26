@@ -74,3 +74,30 @@ function pasangEventBaris(baris) {
 }
 
 document.querySelectorAll(".baris-item").forEach(pasangEventBaris);
+function validasiTransaksi() {
+    const semuaBaris = document.querySelectorAll(".baris-item");
+    for (let i = 0; i < semuaBaris.length; i++) {
+        const baris = semuaBaris[i];
+        const selectObat = baris.querySelector(".pilih-obat");
+        const opsiTerpilih = selectObat.options[selectObat.selectedIndex];
+
+        if (selectObat.value === "") {
+            alert("Semua baris obat wajib dipilih!");
+            return false;
+        }
+
+        const stok = parseInt(opsiTerpilih.getAttribute("data-stok"), 10) || 0;
+        const jumlah = parseInt(baris.querySelector(".input-jumlah").value, 10);
+
+        if (isNaN(jumlah) || jumlah <= 0) {
+            alert("Jumlah obat harus lebih dari 0!");
+            return false;
+        }
+
+        if (jumlah > stok) {
+            alert("Jumlah beli melebihi stok tersedia (" + stok + ")!");
+            return false;
+        }
+    }
+    return true;
+}
