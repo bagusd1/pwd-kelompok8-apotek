@@ -43,3 +43,34 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+function hitungTotalKeseluruhan() {
+    let total = 0;
+    document.querySelectorAll(".input-subtotal").forEach(function (el) {
+        total += parseFloat(el.value) || 0;
+    });
+    const tampilanTotal = document.getElementById("tampilan-total");
+    if (tampilanTotal) {
+        tampilanTotal.textContent = "Rp " + total.toLocaleString("id-ID");
+    }
+}
+
+function hitungBaris(baris) {
+    const selectObat = baris.querySelector(".pilih-obat");
+    const opsiTerpilih = selectObat.options[selectObat.selectedIndex];
+    const harga = parseFloat(opsiTerpilih.getAttribute("data-harga")) || 0;
+    const jumlah = parseInt(baris.querySelector(".input-jumlah").value, 10) || 0;
+
+    baris.querySelector(".input-subtotal").value = harga * jumlah;
+    hitungTotalKeseluruhan();
+}
+
+function pasangEventBaris(baris) {
+    baris.querySelector(".pilih-obat").addEventListener("change", function () {
+        hitungBaris(baris);
+    });
+    baris.querySelector(".input-jumlah").addEventListener("input", function () {
+        hitungBaris(baris);
+    });
+}
+
+document.querySelectorAll(".baris-item").forEach(pasangEventBaris);
