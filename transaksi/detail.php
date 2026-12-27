@@ -1,5 +1,4 @@
 <?php
-// transaksi/detail.php - Detail Transaksi dengan SQL JOIN (Commit 9)
 require_once "../config/cek_login.php";
 require_once "../config/koneksi.php";
 
@@ -10,7 +9,7 @@ $rincian = array();
 if ($id !== "" && ctype_digit($id)) {
     $id_transaksi = (int) $id;
 
-    // Query 1: Data utama transaksi + nama kasir
+    // Data utama transaksi + nama kasir
     $sql_header = "SELECT transaksi.id_transaksi, transaksi.tanggal, transaksi.total, user.nama_lengkap "
                 . "FROM transaksi "
                 . "INNER JOIN user ON transaksi.id_user = user.id_user "
@@ -25,7 +24,7 @@ if ($id !== "" && ctype_digit($id)) {
         mysqli_stmt_close($stmt_h);
     }
 
-    // Query 2: Daftar item obat pada transaksi
+    // Daftar item obat pada transaksi
     if ($header) {
         $sql_rincian = "SELECT detail_transaksi.jumlah, detail_transaksi.subtotal, obat.nama_obat, obat.satuan, obat.harga "
                      . "FROM detail_transaksi "
@@ -84,6 +83,9 @@ require_once "../includes/header.php";
 
     <div class="no-print" style="margin-top: 20px;">
         <a href="index.php">&laquo; Kembali ke Riwayat</a>
+        <?php if ($header) { ?>
+            <button type="button" onclick="window.print()">Cetak Struk</button>
+        <?php } ?>
     </div>
 </div>
 
