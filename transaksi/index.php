@@ -1,5 +1,4 @@
 <?php
-
 require_once "../config/cek_login.php";
 require_once "../config/koneksi.php";
 
@@ -31,6 +30,7 @@ if ($tgl_awal !== "" && $tgl_akhir !== "") {
         $pesan_db = mysqli_error($koneksi);
     }
 } else {
+    // Tidak ada input pengguna -> pakai mysqli_query biasa
     $sql = "SELECT transaksi.id_transaksi, transaksi.tanggal, transaksi.total, user.nama_lengkap "
          . "FROM transaksi "
          . "INNER JOIN user ON transaksi.id_user = user.id_user "
@@ -64,15 +64,10 @@ require_once "../includes/header.php";
     <p><a href="tambah.php">+ Transaksi Baru</a></p>
 
     <?php if (!$hasil) { ?>
-
         <p class="gagal">Data riwayat transaksi gagal dibaca: <?php echo htmlspecialchars($pesan_db); ?></p>
-
     <?php } elseif ($jumlah === 0) { ?>
-
         <p>Belum ada data transaksi<?php echo ($tgl_awal !== "" && $tgl_akhir !== "") ? " pada rentang tanggal tersebut" : ""; ?>.</p>
-
     <?php } else { ?>
-
         <p>Jumlah transaksi: <?php echo $jumlah; ?></p>
         <table>
             <tr>
@@ -97,7 +92,6 @@ require_once "../includes/header.php";
             <?php } ?>
         </table>
         <?php mysqli_free_result($hasil); ?>
-
     <?php } ?>
 </div>
 
