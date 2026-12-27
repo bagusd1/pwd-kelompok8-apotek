@@ -58,6 +58,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["simpan_transaksi"])) 
                         mysqli_stmt_execute($stmt_dt);
                         mysqli_stmt_close($stmt_dt);
                     }
+
+                    // Commit 6: Pengurangan stok obat otomatis
+                    $stmt_stok = mysqli_prepare($koneksi, "UPDATE obat SET stok = stok - ? WHERE id_obat = ?");
+                    if ($stmt_stok) {
+                        mysqli_stmt_bind_param($stmt_stok, "ii", $item["jml"], $item["id_ob"]);
+                        mysqli_stmt_execute($stmt_stok);
+                        mysqli_stmt_close($stmt_stok);
+                    }
                 }
 
                 mysqli_close($koneksi);
@@ -73,7 +81,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["simpan_transaksi"])) 
     }
 }
 
-// Ambil data obat yang stoknya masih tersedia
 $sql_obat = "SELECT id_obat, nama_obat, satuan, harga, stok FROM obat WHERE stok > 0 ORDER BY nama_obat ASC";
 $hasil_obat = mysqli_query($koneksi, $sql_obat);
 
