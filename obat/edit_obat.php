@@ -1,20 +1,45 @@
 <?php
-require_once '../config/cek_login.php';
-require_once '../config/koneksi.php';
+require_once __DIR__ . '/../config/cek_login.php';
+require_once __DIR__ . '/../config/koneksi.php';
 
-$id = $_GET['id'];
-echo $id;
+$id = (int) ($_GET['id'] ?? $_POST['id_obat'] ?? 0);
+if ($id <= 0) {
+    header('Location: index.php?status=id_tidak_valid');
+    exit;
+}
 
-$query = "SELECT * FROM obat WHERE id = ?";
+$error = '';
 
-$stmt = mysqli_prepare($koneksi, $query);
-mysqli_stmt_bind_param($stmt, "i", $id);
-mysqli_stmt_execute($stmt);
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nama_obat = mysqli_real_escape_string($koneksi, trim($_POST['nama_obat'] ?? ''));
+    $satuan    = mysqli_real_escape_string($koneksi, trim($_POST['satuan'] ?? ''));
+    $harga     = (int) ($_POST['harga'] ?? 0);
+    $stok      = (int) ($_POST['stok'] ?? 0);
 
-$result = mysqli_stmt_get_result($stmt);
-$row = mysqli_fetch_assoc($result);
+    if ($nama_obat === '' || $satuan === '' || $harga <= 0 || $stok < 0) {
+        $error = 'Lengkapi semua data dengan benar.';
+    } else {
+        $query = "UPDATE obat
+                  SET nama_obat = '$nama_obat', satuan = '$satuan', harga = $harga, stok = $stok
+                  WHERE id_obat = $id";
+
+        if (mysqli_query($koneksi, $query)) {
+            header('Location: index.php?status=terupdate');
+            exit;
+        } else {
+            $error = 'Gagal mengubah data: ' . mysqli_error($koneksi);
+        }
+    }
+}
+
+$hasil = mysqli_query($koneksi, "SELECT id_obat, nama_obat, satuan, harga, stok FROM obat WHERE id_obat = $id");
+$data  = mysqli_fetch_assoc($hasil);
+
+if (!$data) {
+    header('Location: index.php?status=tidak_ditemukan');
+    exit;
+}
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,37 +49,29 @@ $row = mysqli_fetch_assoc($result);
 </head>
 <body>
     <h2>Edit Data Obat</h2>
+    <a href="index.php">Kembali</a>
 
-    <form action="" method="POST">
+    <?php if ($error !== '') { ?>
+        <p style="color: red;"><?= htmlspecialchars($error); ?></p>
+    <?php } ?>
 
-        <input type="hidden" name="id" value="<?= htmlspecialchars($row['id'] ?? ''); ?>">
-
-        <label>Kode Obat</label><br>
-        <input type="text" name="kode_obat" value="<?= htmlspecialchars($row['kode_obat'] ?? ''); ?>" maxlength="20" required>
-        <br><br>
+    <form action="edit_obat.php?id=<?= (int) $data['id_obat']; ?>" method="POST">
+        <input type="hidden" name="id_obat" value="<?= (int) $data['id_obat']; ?>">
 
         <label>Nama Obat</label><br>
-        <input type="text" name="nama_obat" value="<?= htmlspecialchars($row['nama_obat'] ?? ''); ?>" maxlength="100" required>
+        <input type="text" name="nama_obat" value="<?= htmlspecialchars($data['nama_obat']); ?>" maxlength="100" required>
         <br><br>
 
-        <label>Kategori</label><br>
-        <select name="kategori" required>
-            <option value="Tablet" <?= ($row['kategori'] ?? '') == "Tablet" ? "selected" : ""; ?>>Tablet</option>
-            <option value="Kapsul" <?= ($row['kategori'] ?? '') == "Kapsul" ? "selected" : ""; ?>>Kapsul</option>
-            <option value="Sirup" <?= ($row['kategori'] ?? '') == "Sirup" ? "selected" : ""; ?>>Sirup</option>
-            <option value="Salep" <?= ($row['kategori'] ?? '') == "Salep" ? "selected" : ""; ?>>Salep</option>
-        </select><br><br>
-
-        <label>Stok</label><br>
-        <input type="number" name="stok" value="<?= htmlspecialchars($row['stok'] ?? ''); ?>" min="0" required>
+        <label>Satuan</label><br>
+        <input type="text" name="satuan" value="<?= htmlspecialchars($data['satuan']); ?>" maxlength="30" required>
         <br><br>
 
         <label>Harga</label><br>
-        <input type="number" name="harga" value="<?= htmlspecialchars($row['harga'] ?? ''); ?>" min="0" required>
+        <input type="number" name="harga" value="<?= (int) $data['harga']; ?>" min="1" required>
         <br><br>
 
-        <label>Keterangan</label><br>
-        <textarea name="keterangan" rows="4" cols="40"><?= htmlspecialchars($row['keterangan'] ?? ''); ?></textarea>
+        <label>Stok</label><br>
+        <input type="number" name="stok" value="<?= (int) $data['stok']; ?>" min="0" required>
         <br><br>
 
         <button type="submit" name="update">Update</button>
