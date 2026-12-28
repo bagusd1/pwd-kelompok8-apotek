@@ -114,6 +114,5 @@ if ($hasil) {
     }
     mysqli_close($koneksi);
     ?>
-    </table>
 </body>
 </html>
