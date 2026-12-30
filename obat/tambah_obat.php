@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/../config/cek_login.php';
-require_once __DIR__ . '/../config/koneksi.php';
+require_once '../config/cek_login.php';
+require_once '../config/koneksi.php';
 
 $nama_obat = '';
 $satuan    = '';
@@ -45,45 +45,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $harga = $harga_raw;
     $stok  = $stok_raw;
 }
+require_once '../includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Obat</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 40px; }
-        label { display: block; margin-top: 12px; font-weight: bold; }
-        input[type="text"], input[type="number"] { width: 320px; padding: 6px; }
-        button { margin-top: 16px; padding: 8px 18px; }
-        .error { color: #b71c1c; background: #fdecea; padding: 10px; width: 320px; }
-    </style>
-</head>
-<body>
+
+<div class="card">
     <h1>Tambah Data Obat</h1>
-    <p><a href="index.php">Kembali ke Data Obat</a></p>
+    <p style="margin-bottom: 14px;">
+        <a href="index.php">Kembali ke Data Obat</a>
+    </p>
 
     <?php if ($error !== '') { ?>
-        <p class="error"><?php echo htmlspecialchars($error); ?></p>
+        <div class="alert alert-danger"><?php echo htmlspecialchars($error); ?></div>
     <?php } ?>
 
     <form action="tambah_obat.php" method="post">
+
+    <div class="form-group">
         <label for="nama_obat">Nama Obat</label>
         <input type="text" id="nama_obat" name="nama_obat" value="<?php echo htmlspecialchars($nama_obat); ?>" required>
+    </div>
 
+    <div class="form-group">
         <label for="satuan">Satuan</label>
         <input type="text" id="satuan" name="satuan" value="<?php echo htmlspecialchars($satuan); ?>" placeholder="Contoh: Strip, Botol, Kaplet" required>
+    </div>
 
+    <div class="form-group">
         <label for="harga">Harga</label>
         <input type="number" id="harga" name="harga" min="1" value="<?php echo htmlspecialchars($harga); ?>" required>
+    </div>
 
+    <div class="form-group">
         <label for="stok">Stok</label>
         <input type="number" id="stok" name="stok" min="0" value="<?php echo htmlspecialchars($stok); ?>" required>
+    </div>
 
-        <button type="submit">Simpan</button>
+        <button class="btn btn-primary" type="submit">Simpan</button>
     </form>
+</div>
 
-    <?php mysqli_close($koneksi); ?>
-</body>
-</html>
+<?php mysqli_close($koneksi); ?>
+
+<?php require_once '../includes/footer.php'; ?>

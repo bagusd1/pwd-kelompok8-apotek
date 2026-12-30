@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/../config/cek_login.php';
-require_once __DIR__ . '/../config/koneksi.php';
+require_once '../config/cek_login.php';
+require_once '../config/koneksi.php';
 
 $id = (int) ($_GET['id'] ?? $_POST['id_obat'] ?? 0);
 if ($id <= 0) {
@@ -39,43 +39,43 @@ if (!$data) {
     header('Location: index.php?status=tidak_ditemukan');
     exit;
 }
+
+require_once '../includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Obat</title>
-</head>
-<body>
+
+<div class="card">
     <h2>Edit Data Obat</h2>
     <a href="index.php">Kembali</a>
 
     <?php if ($error !== '') { ?>
-        <p style="color: red;"><?= htmlspecialchars($error); ?></p>
+        <div class="alert alert-danger"><?= htmlspecialchars($error); ?></div>
     <?php } ?>
 
     <form action="edit_obat.php?id=<?= (int) $data['id_obat']; ?>" method="POST">
         <input type="hidden" name="id_obat" value="<?= (int) $data['id_obat']; ?>">
 
-        <label>Nama Obat</label><br>
-        <input type="text" name="nama_obat" value="<?= htmlspecialchars($data['nama_obat']); ?>" maxlength="100" required>
-        <br><br>
+        <div class="form-group">
+            <label>Nama Obat</label>
+            <input type="text" name="nama_obat" value="<?= htmlspecialchars($data['nama_obat']); ?>" maxlength="100" required>
+        </div>
 
-        <label>Satuan</label><br>
-        <input type="text" name="satuan" value="<?= htmlspecialchars($data['satuan']); ?>" maxlength="30" required>
-        <br><br>
+        <div class="form-group">
+            <label>Satuan</label>
+            <input type="text" name="satuan" value="<?= htmlspecialchars($data['satuan']); ?>" maxlength="30" required>
+        </div>
 
-        <label>Harga</label><br>
+        <div class="form-group">
+        <label>Harga</label>
         <input type="number" name="harga" value="<?= (int) $data['harga']; ?>" min="1" required>
-        <br><br>
+        </div>
 
-        <label>Stok</label><br>
+        <div class="form-group">
+        <label>Stok</label>
         <input type="number" name="stok" value="<?= (int) $data['stok']; ?>" min="0" required>
-        <br><br>
+        </div>
 
-        <button type="submit" name="update">Update</button>
-        <a href="index.php"><button type="button">Kembali</button></a>
+        <button class="btn btn-primary" type="submit" name="update">Update</button>
+        <a href="index.php" class="btn">Kembali</a>
     </form>
-</body>
-</html>
+</div>
+<?php require_once '../includes/footer.php'; ?>
