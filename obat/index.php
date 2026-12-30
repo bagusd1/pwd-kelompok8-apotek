@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/../config/cek_login.php';
-require_once __DIR__ . '/../config/koneksi.php';
+require_once '../config/cek_login.php';
+require_once '../config/koneksi.php';
 
 $status = isset($_GET['status']) ? trim($_GET['status']) : '';
 $keyword = isset($_GET['q']) ? trim($_GET['q']) : '';
@@ -35,45 +35,37 @@ if ($keyword !== '') {
 if ($hasil) {
     $jumlah = mysqli_num_rows($hasil);
 }
+
+require_once '../includes/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Obat</title>
-    <style>
-        form.inline { display: inline; }
-    </style>
-</head>
-<body>
+<div class="card">
     <h1>Data Obat</h1>
-    <p><a href="tambah_obat.php">+ Tambah Obat</a></p>
+    <p><a href="tambah_obat.php" class="btn btn-primary">+ Tambah Obat</a></p>
 
     <form action="" method="get">
         <label for="q">Cari:</label>
         <input type="text" id="q" name="q" value="<?php echo htmlspecialchars($keyword); ?>" placeholder="Nama obat atau satuan">
-        <button type="submit">Cari</button>
+        <button type="submit" class="btn btn-primary" >Cari</button>
         <?php if ($keyword !== '') { ?>
             <a href="index.php">Reset</a>
         <?php } ?>
     </form>
 
         <?php if ($status === 'tersimpan') { ?>
-        <p>Data obat berhasil disimpan.</p>
+        <p class="alert alert-success">Data obat berhasil disimpan.</p>
     <?php } elseif ($status === 'terupdate') { ?>
-        <p>Data obat berhasil diperbarui.</p>
+        <p class="alert alert-success">Data obat berhasil diperbarui.</p>
     <?php } elseif ($status === 'terhapus') { ?>
-        <p>Data obat berhasil dihapus.</p>
+        <p class="alert alert-success">Data obat berhasil dihapus.</p>
     <?php } elseif ($status === 'tidak_ditemukan') { ?>
-        <p>Data tidak ditemukan atau sudah dihapus.</p>
+        <p class="alert alert-danger">Data tidak ditemukan atau sudah dihapus.</p>
     <?php } elseif ($status === 'id_tidak_valid') { ?>
-        <p>ID data tidak valid.</p>
+        <p class="alert alert-danger">ID data tidak valid.</p>
     <?php } ?>
 
     <?php if (!$hasil && $pesan_db !== '') { ?>
-        <p>Data gagal dibaca: <?php echo htmlspecialchars($pesan_db); ?></p>
+        <p class="alert alert-danger">Data gagal dibaca: <?php echo htmlspecialchars($pesan_db); ?></p>
     <?php } elseif ($jumlah === 0) { ?>
         <p>Belum ada data obat.</p>
     <?php } else { ?>
@@ -96,10 +88,10 @@ if ($hasil) {
                     <td>Rp <?php echo number_format((int) $baris['harga'], 0, ',', '.'); ?></td>
                     <td><?php echo (int) $baris['stok']; ?></td>
                     <td>
-                        <a href="edit_obat.php?id=<?php echo (int) $baris['id_obat']; ?>">Edit</a>
-                        <form class="inline" action="hapus_obat.php" method="post" onsubmit="return confirm('Yakin ingin menghapus data obat ini?');">
+                        <a class="btn btn-primary" href="edit_obat.php?id=<?php echo (int) $baris['id_obat']; ?>">Edit</a>
+                        <form style="display: inline;" class="inline" action="hapus_obat.php" method="post" onsubmit="return confirm('Yakin ingin menghapus data obat ini?');">
                             <input type="hidden" name="id" value="<?php echo (int) $baris['id_obat']; ?>">
-                            <button type="submit">Hapus</button>
+                            <button class="btn btn-danger" type="submit">Hapus</button>
                         </form>
                     </td>
                 </tr>
@@ -107,6 +99,7 @@ if ($hasil) {
         </table>
         <?php mysqli_free_result($hasil); ?>
     <?php } ?>
+</div>
 
     <?php
     if ($stmt) {
@@ -114,5 +107,4 @@ if ($hasil) {
     }
     mysqli_close($koneksi);
     ?>
-</body>
-</html>
+<?php require_once '../includes/footer.php'; ?>
