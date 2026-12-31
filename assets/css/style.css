@@ -173,6 +173,23 @@ th {
     background-color: #ccfbf1;
     color: #0f766e;
 }
+
 tr:nth-child(even){
     background-color: #f9fafb;
+}
+
+.struk-box{
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+@media print{
+    body{background-color: #ffffff;}
+    .navbar, footer, .no-print {display: none !important;}
+    .struk-box {
+        border: none; 
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
 }
