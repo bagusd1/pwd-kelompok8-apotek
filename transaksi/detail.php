@@ -49,7 +49,7 @@ mysqli_close($koneksi);
 require_once "../includes/header.php";
 ?>
 
-<div class="struk-box">
+<div class="card struk-box">
     <?php if ($header) { ?>
         <h2>APOTEK KELOMPOK 8</h2>
         <p>
@@ -78,13 +78,13 @@ require_once "../includes/header.php";
         <h3>Total Keseluruhan: Rp <?php echo number_format($header["total"], 0, ",", "."); ?></h3>
         <p>Terima kasih, semoga lekas sembuh.</p>
     <?php } else { ?>
-        <p class="gagal">Data transaksi tidak ditemukan.</p>
+        <p class="alert alert-danger">Data transaksi tidak ditemukan.</p>
     <?php } ?>
 
     <div class="no-print" style="margin-top: 20px;">
-        <a href="index.php">&laquo; Kembali ke Riwayat</a>
+        <a href="index.php" class="btn" style="background-color: #e5e7eb; color: #1f2937;">&laquo; Kembali ke Riwayat</a>
         <?php if ($header) { ?>
-            <button type="button" onclick="window.print()">Cetak Struk</button>
+            <button class="btn btn-primary" type="button" onclick="window.print()">Cetak Struk</button>
         <?php } ?>
     </div>
 </div>
