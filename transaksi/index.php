@@ -47,7 +47,7 @@ if ($tgl_awal !== "" && $tgl_akhir !== "") {
 require_once "../includes/header.php";
 ?>
 
-<div class="container mt-4">
+<div class="card">
     <h1>Riwayat Transaksi Apotek</h1>
 
     <form method="GET" action="index.php" style="margin: 15px 0; display: flex; gap: 10px; align-items: center;">
@@ -57,14 +57,14 @@ require_once "../includes/header.php";
         <label for="tgl_akhir">Sampai:</label>
         <input type="date" id="tgl_akhir" name="tgl_akhir" value="<?php echo htmlspecialchars($tgl_akhir); ?>">
 
-        <button type="submit">Filter</button>
-        <a href="index.php">Reset</a>
+        <button class="btn btn-primary" type="submit">Filter</button>
+        <a class="btn" style="background-color: #e5e7eb; color: #1f2937" href="index.php">Reset</a>
     </form>
 
-    <p><a href="tambah.php">+ Transaksi Baru</a></p>
+    <p><a href="tambah.php" class="btn btn-primary">+ Transaksi Baru</a></p>
 
     <?php if (!$hasil) { ?>
-        <p class="gagal">Data riwayat transaksi gagal dibaca: <?php echo htmlspecialchars($pesan_db); ?></p>
+        <p class="alert alert-danger">Data riwayat transaksi gagal dibaca: <?php echo htmlspecialchars($pesan_db); ?></p>
     <?php } elseif ($jumlah === 0) { ?>
         <p>Belum ada data transaksi<?php echo ($tgl_awal !== "" && $tgl_akhir !== "") ? " pada rentang tanggal tersebut" : ""; ?>.</p>
     <?php } else { ?>
@@ -86,7 +86,7 @@ require_once "../includes/header.php";
                 <td><?php echo htmlspecialchars($baris["nama_lengkap"]); ?></td>
                 <td>Rp <?php echo number_format($baris["total"], 0, ",", "."); ?></td>
                 <td>
-                    <a href="detail.php?id=<?php echo (int) $baris["id_transaksi"]; ?>">Lihat Detail / Cetak Struk</a>
+                    <a class="btn btn-primary" href="detail.php?id=<?php echo (int) $baris["id_transaksi"]; ?>">Lihat Detail / Cetak Struk</a>
                 </td>
             </tr>
             <?php } ?>

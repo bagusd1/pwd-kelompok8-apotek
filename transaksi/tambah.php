@@ -100,11 +100,11 @@ if ($hasil_obat) {
 require_once "../includes/header.php";
 ?>
 
-<div class="container mt-4">
-    <h2>Kasir — Input Transaksi Baru</h2>
+<div class="card">
+    <h1>Kasir — Input Transaksi Baru</h1>
 
     <?php if ($pesan_db !== "") { ?>
-        <p class="gagal">Data obat gagal dibaca: <?php echo htmlspecialchars($pesan_db); ?></p>
+        <p class="alert alert-danger">Data obat gagal dibaca: <?php echo htmlspecialchars($pesan_db); ?></p>
     <?php } elseif (count($daftar_obat) === 0) { ?>
         <p>Belum ada data obat yang tersedia (stok kosong).</p>
     <?php } ?>
@@ -125,17 +125,17 @@ require_once "../includes/header.php";
 
                 <input type="number" name="jumlah[]" class="input-jumlah" value="1" min="1" required>
                 <input type="text" class="input-subtotal" readonly value="0">
-                <button type="button" class="btn-hapus-baris">Hapus Baris</button>
+                <button type="button" class="btn btn-danger btn-hapus-baris">Hapus Baris</button>
             </div>
         </div>
 
-        <button type="button" id="btnTambahBaris">+ Tambah Item Obat</button>
+        <button class="btn" style="background-color: #e5e7eb; color:#1f2937;" type="button" id="btnTambahBaris">+ Tambah Item Obat</button>
 
         <div style="margin-top: 20px;">
             <h4>Total Keseluruhan: <span id="tampilan-total">Rp 0</span></h4>
         </div>
 
-        <button type="submit" name="simpan_transaksi" style="margin-top: 10px;">Simpan Transaksi</button>
+        <button class="btn btn-primary" type="submit" name="simpan_transaksi" style="margin-top: 10px;">Simpan Transaksi</button>
     </form>
 </div>
 
