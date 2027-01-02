@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 15, 2026 at 03:23 PM
+-- Generation Time: Jan 02, 2027 at 02:30 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -35,6 +35,15 @@ CREATE TABLE `detail_transaksi` (
   `subtotal` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+--
+-- Dumping data for table `detail_transaksi`
+--
+
+INSERT INTO `detail_transaksi` (`id_detail`, `id_transaksi`, `id_obat`, `jumlah`, `subtotal`) VALUES
+(1, 1, 2, 1, 12000),
+(2, 2, 2, 1, 12000),
+(3, 2, 2, 1, 12000);
+
 -- --------------------------------------------------------
 
 --
@@ -55,7 +64,7 @@ CREATE TABLE `obat` (
 
 INSERT INTO `obat` (`id_obat`, `nama_obat`, `satuan`, `harga`, `stok`) VALUES
 (1, 'Paracetamol 500mg', 'Strip', 5000, 50),
-(2, 'Amoxicillin 500mg', 'Strip', 12000, 30),
+(2, 'Amoxicillin 500mg', 'Strip', 12000, 27),
 (3, 'Vitamin C 500mg', 'Botol', 15000, 25);
 
 -- --------------------------------------------------------
@@ -70,6 +79,14 @@ CREATE TABLE `transaksi` (
   `id_user` int NOT NULL,
   `total` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `transaksi`
+--
+
+INSERT INTO `transaksi` (`id_transaksi`, `tanggal`, `id_user`, `total`) VALUES
+(1, '2026-12-30 13:56:39', 1, 12000),
+(2, '2026-12-30 15:44:22', 1, 24000);
 
 -- --------------------------------------------------------
 
@@ -89,7 +106,7 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`id_user`, `nama_lengkap`, `username`, `password`) VALUES
-(1, 'admin1', 'admin', 'admin123');
+(1, 'admin1', 'admin', '$2y$10$hK83wp7cg5xFR3IfZrwKTuKmO2AnGsM4g3UBCJFVJT1fs0w67zVQK');
 
 --
 -- Indexes for dumped tables
@@ -131,19 +148,19 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT for table `detail_transaksi`
 --
 ALTER TABLE `detail_transaksi`
-  MODIFY `id_detail` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_detail` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `obat`
 --
 ALTER TABLE `obat`
-  MODIFY `id_obat` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_obat` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `transaksi`
 --
 ALTER TABLE `transaksi`
-  MODIFY `id_transaksi` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_transaksi` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `user`
